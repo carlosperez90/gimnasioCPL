@@ -1,0 +1,6 @@
+nombre,email,password,telefono
+Lucía Martín,lucia.martin@example.test,$2a$10$4TQGRe2rwu60TWMJHScJgu2v0l55oYlEPsTmh/GAxGn67TL4zMU6W,000000001
+Álvaro Gómez,alvaro.gomez@example.test,$2a$10$lO2LzfdF6wqsR.cdI2D1eOXI4FY/SWS6.lLlLwQh1tUIcO4GJDS4e,000000002
+Marta Ruiz,marta.ruiz@example.test,$2a$10$bsoqxpmzfsDF1EDSicYwDetZ6Ff7Qe45LwD1WujgOb4h3T7HOYPDK,000000003
+Diego Sánchez,diego.sanchez@example.test,$2a$10$j1RWEilmkgTA8RQgYYoIIOVH6LgES3iGLe4aaBMhoQ9Z3/EzaMxaK,000000004
+Paula Torres,paula.torres@example.test,$2a$10$OopNo5lFcPeyV0Q1MuCEVugpG5mgUGfDtD1TVxwQKAlFfApy6srii,000000005
