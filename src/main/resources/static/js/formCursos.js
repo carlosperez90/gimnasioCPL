@@ -12,7 +12,7 @@ async function cargarNiveles() {
     }
 
     const response = await fetch(
-        `/api/cursos/niveles?nombre=${encodeURIComponent(curso.value)}`
+        `/api/cursos/niveles?nombre=${encodeURIComponent(curso.value)}`//encodeURI codifica el valor para evitar problemas con espacios y caracteres.
     );
 
     const niveles = await response.json();

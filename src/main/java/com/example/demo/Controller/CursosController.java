@@ -1,5 +1,6 @@
 package com.example.demo.Controller;
 
+import java.security.Principal;
 import java.time.LocalDate;
 
 import org.springframework.stereotype.Controller;
@@ -41,7 +42,12 @@ public class CursosController {
     @GetMapping("/registroCursos")
 public String mostrarRegistro(
         @RequestParam(name = "curso", required = false) String curso,
+        Principal principal,
         Model model) {
+
+    if (principal == null) {
+        return "redirect:/login";
+    }
 
     model.addAttribute("curso", curso);
     model.addAttribute("cursos", cursosService.obtenerNombresCursos());
@@ -53,7 +59,12 @@ public String mostrarRegistro(
 public String guardarInscripcion(
         @RequestParam("nombre") String nombre,
         @RequestParam("horario") Long idDetalleCurso,
+        Principal principal,
         Model model) {
+
+    if (principal == null) {
+        return "redirect:/login";
+    }
 
     try {
         InscritosCursos inscrito = new InscritosCursos();

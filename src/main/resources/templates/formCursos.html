@@ -32,6 +32,12 @@
       <form th:action="@{/registroCurso}" method="post"> 
       <div class="card-body p-4">
         <h1 class="h4 mb-4">Inscripción a un curso</h1>
+
+        <p th:if="${mensaje != null}" th:text="${mensaje}"
+        class="alert alert-success" role="status"></p>
+
+        <p th:if="${error != null}" th:text="${error}"
+        class="alert alert-danger" role="alert"></p>
         <form th:action="@{/registroCurso}" method="post">
           <div class="mb-3">
             <label for="nombre" class="form-label">Nombre</label>
