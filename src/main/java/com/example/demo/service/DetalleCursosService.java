@@ -18,6 +18,11 @@ public class DetalleCursosService {
         this.detalleCursosRepository = detalleCursosRepository;
     }
 
+    public DetalleCurso buscarPorId(Long id) {
+    return detalleCursosRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Horario no encontrado"));
+}
+
     public List<DetalleCurso> obtenerHorarios(String nombre, String nivel) {
     return detalleCursosRepository.findHorarios(nombre, nivel);
 }

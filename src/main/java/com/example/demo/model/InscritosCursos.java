@@ -14,7 +14,7 @@ public class InscritosCursos {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
   
-
+   private String nombre;
 
     private LocalDate fechaInscripcion;
 
@@ -23,7 +23,7 @@ public class InscritosCursos {
     private Suscripcion suscripcion;
 
     @ManyToOne
-    @JoinColumn(name = "id_curso")
-    private Cursos cursos;
+    @JoinColumn(name = "id_detalle_curso")
+    private DetalleCurso detalleCurso;
     
 }
