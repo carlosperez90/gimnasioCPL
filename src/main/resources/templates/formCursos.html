@@ -41,11 +41,13 @@
         <form th:action="@{/registroCurso}" method="post">
           <div class="mb-3">
             <label for="nombre" class="form-label">Nombre</label>
-            <input type="text" id="nombre" name="nombre" class="form-control" autocomplete="name" required>
+            <input type="text" id="nombre" name="nombre" class="form-control"
+       th:value="${nombre}" readonly>
           </div>
           <div class="mb-3">
             <label for="email" class="form-label">Correo electrónico</label>
-            <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+            <input type="email" id="email" name="email" class="form-control"
+       th:value="${email}" readonly>
           </div>
           <div class="mb-3">
             <label for="curso" class="form-label">Curso</label>

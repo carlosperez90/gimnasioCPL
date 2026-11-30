@@ -12,27 +12,37 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.model.Cursos;
 import com.example.demo.model.DetalleCurso;
+import com.example.demo.model.Usuario;
+
 import com.example.demo.model.InscritosCursos;
 import com.example.demo.service.CursosService;
+import com.example.demo.service.UsuarioService;
 import com.example.demo.service.InscritosCursosService;
 import com.example.demo.service.DetalleCursosService;
+import com.example.demo.repository.UsuarioRepository;
+
 
 @Controller
 public class CursosController {
 
     private final CursosService cursosService;
+    private final UsuarioService usuarioService;
     private final InscritosCursosService inscritosCursosService;
     private final DetalleCursosService detalleCursosService;
+    private final UsuarioRepository usuarioRepository;
 
    public CursosController(
-        CursosService cursosService,
+        CursosService cursosService,UsuarioService usuarioService,
         InscritosCursosService inscritosCursosService,
-        DetalleCursosService detalleCursosService) {
+        DetalleCursosService detalleCursosService,UsuarioRepository usuarioRepository) {
 
     this.cursosService = cursosService;
+    this.usuarioService = usuarioService;
     this.inscritosCursosService = inscritosCursosService;
     this.detalleCursosService = detalleCursosService;
-}
+    this.usuarioRepository = usuarioRepository;
+    
+}  
 
     @GetMapping("/cursos")
     public String mostrarCursos() {
@@ -49,6 +59,13 @@ public String mostrarRegistro(
         return "redirect:/login";
     }
 
+    Usuario usuario = usuarioRepository
+        .findByEmailIgnoreCase(principal.getName())//busca el nombre del user a través del mail
+        .orElse(null);
+
+ 
+    model.addAttribute("nombre", usuario.getNombre());
+    model.addAttribute("email", usuario.getEmail());
     model.addAttribute("curso", curso);
     model.addAttribute("cursos", cursosService.obtenerNombresCursos());
 
@@ -57,7 +74,6 @@ public String mostrarRegistro(
 
   @PostMapping("/registroCurso")
 public String guardarInscripcion(
-        @RequestParam("nombre") String nombre,
         @RequestParam("horario") Long idDetalleCurso,
         Principal principal,
         Model model) {
@@ -70,8 +86,11 @@ public String guardarInscripcion(
         InscritosCursos inscrito = new InscritosCursos();
 
         DetalleCurso detalle = detalleCursosService.buscarPorId(idDetalleCurso);
+        
+        Usuario usuario = usuarioService.buscarPorEmail(principal.getName());
 
-        inscrito.setNombre(nombre);
+        inscrito.setNombre(usuario.getNombre());
+        model.addAttribute("email", usuario.getEmail());
         inscrito.setDetalleCurso(detalle);
         inscrito.setFechaInscripcion(LocalDate.now());
 

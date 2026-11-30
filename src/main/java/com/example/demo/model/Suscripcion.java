@@ -20,7 +20,9 @@ public class Suscripcion {
     private LocalTime fechaInicio;
     private LocalTime fechaFin;
 
-    private double precio;
+    @ManyToOne
+    @JoinColumn(name = "id_tipoSus")
+    private TipoSuscripcion tipoSuscripcion;
 
     @ManyToOne
     @JoinColumn(name = "id_usuario")

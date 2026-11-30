@@ -19,4 +19,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
               and (u.password is null or u.password = '')
             """)
     int completarPasswordDePrueba(@Param("email") String email, @Param("password") String password);
+
+    Optional<Usuario> findByEmail(String email);
 }
