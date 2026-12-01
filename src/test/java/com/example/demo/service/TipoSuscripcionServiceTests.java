@@ -37,6 +37,20 @@ public class TipoSuscripcionServiceTests {
     }
 
     @Test
+    void obtenerTiposSuscripcionIsEmptyWhenTheRepositoryIsEmpty() {
+        Mockito.when(tipoSuscripcionRepository.findAll()).thenReturn(List.of());
+
+        Assertions.assertEquals(0, tipoSuscripcionService.obtenerTiposSuscripcion().size());
+    }
+
+    @Test
+    void obtenerPreciosIsEmptyWhenTheRepositoryHasNoPrices() {
+        Mockito.when(tipoSuscripcionRepository.findPrecios()).thenReturn(List.of());
+
+        Assertions.assertEquals(0, tipoSuscripcionService.obtenerPrecios().size());
+    }
+
+    @Test
     void buscarPorIdReturnsTheTypeFound() {
         var tipo = new TipoSuscripcion();
         tipo.setId(3L);

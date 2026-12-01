@@ -69,6 +69,35 @@ public class SuscripcionServiceTests {
     }
 
     @Test
+    void suscribefPropagatesSaveFailures() {
+        var tipo = new TipoSuscripcion();
+        tipo.setPrecio(24.90);
+        Mockito.when(tipoSuscripcionService.buscarPorId(3L)).thenReturn(tipo);
+        Mockito.when(usuarioService.guardar(Mockito.any())).thenReturn(new Usuario());
+        Mockito.when(suscripcionRepository.save(Mockito.any()))
+                .thenThrow(new RuntimeException("save failed"));
+
+        Assertions.assertThrows(RuntimeException.class,
+                () -> suscripcionService.suscribir(new Usuario(), 3L));
+    }
+
+    @Test
+    void suscribefDoesNotGuardAgainstAlreadyActiveSuscription() {
+        var usuario = new Usuario();
+        var tipo = new TipoSuscripcion();
+        Mockito.when(tipoSuscripcionService.buscarPorId(3L)).thenReturn(tipo);
+        Mockito.when(usuarioService.guardar(usuario)).thenReturn(usuario);
+        Mockito.when(suscripcionRepository.findByUsuarioAndActivoTrue(usuario))
+                .thenReturn(Optional.of(new Suscripcion()));
+
+        var before = Mockito.mockingDetails(suscripcionRepository).getInvocations().size();
+        suscripcionService.suscribir(usuario, 3L);
+
+        // NOTE: current behavior: a second active suscription is saved without any guard
+        Assertions.assertEquals(1, Mockito.mockingDetails(suscripcionRepository).getInvocations().size() - before);
+    }
+
+    @Test
     void buscarSuscripcionActivaThrowsWhenThereIsNoActiveSuscription() {
         var usuario = new Usuario();
         Mockito.when(suscripcionRepository.findByUsuarioAndActivoTrue(usuario))

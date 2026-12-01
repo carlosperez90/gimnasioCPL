@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 public class UsuarioServiceTests {
@@ -38,6 +39,18 @@ public class UsuarioServiceTests {
         usuarioService.guardar(usuario);
 
         Assertions.assertEquals("$2y$10$codighash", usuario.getPassword());
+    }
+
+    @Test
+    void guardarKeepsThePasswordNullWhenTheUserHasNoPassword() {
+        var usuario = new Usuario();
+        Mockito.when(usuarioRepository.save(usuario)).thenReturn(usuario);
+
+        // NOTE: current behavior: the real BCrypt encoder turns a null password into null, no error raised
+        new UsuarioService(usuarioRepository, new BCryptPasswordEncoder()).guardar(usuario);
+
+        Assertions.assertNull(usuario.getPassword());
+        Mockito.verify(usuarioRepository, Mockito.times(1)).save(usuario);
     }
 
     @Test
