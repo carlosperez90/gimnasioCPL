@@ -2,9 +2,11 @@ package com.example.demo.service;
 
 import com.example.demo.model.Cursos;
 import com.example.demo.model.DetalleCurso;
+import com.example.demo.model.TipoSuscripcion;
 import com.example.demo.model.Usuario;
 import com.example.demo.repository.CursosRepository;
 import com.example.demo.repository.DetalleCursoRepository;
+import com.example.demo.repository.TipoSuscripcionRepository;
 import com.example.demo.repository.UsuarioRepository;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -25,11 +27,14 @@ public class SeedDataService implements ApplicationRunner {
     private final UsuarioRepository usuarios;
     private final CursosRepository cursos;
     private final DetalleCursoRepository detalles;
+    private final TipoSuscripcionRepository tiposSuscripcion;
 
-    public SeedDataService(UsuarioRepository usuarios, CursosRepository cursos, DetalleCursoRepository detalles) {
+    public SeedDataService(UsuarioRepository usuarios, CursosRepository cursos, DetalleCursoRepository detalles,
+            TipoSuscripcionRepository tiposSuscripcion) {
         this.usuarios = usuarios;
         this.cursos = cursos;
         this.detalles = detalles;
+        this.tiposSuscripcion = tiposSuscripcion;
     }
 
     @Override
@@ -38,6 +43,7 @@ public class SeedDataService implements ApplicationRunner {
         cargarUsuarios();
         cargarCursos();
         cargarDetallesCursos();
+        cargarTiposSuscripcion();
     }
 
     private void cargarUsuarios() throws IOException {
@@ -101,6 +107,46 @@ public class SeedDataService implements ApplicationRunner {
             }
         }
     }
+    private void cargarTiposSuscripcion() throws IOException {
+        var archivo = new ClassPathResource("seed/tipoSuscripcion.csv");
+        try (var lector = new BufferedReader(new InputStreamReader(archivo.getInputStream(), StandardCharsets.UTF_8))) {
+            if (!"nombre,descripcion,periocidad,precio".equals(lector.readLine())) {
+                throw new IOException("Cabecera incorrecta en seed/tipoSuscripcion.csv");
+            }
+            String fila;
+            int numeroLinea = 1;
+            while ((fila = lector.readLine()) != null) {
+                numeroLinea++;
+                if (fila.isBlank()) {
+                    continue;
+                }
+                String[] campos = fila.split(",", -1);
+                String error = "Fila inválida en seed/tipoSuscripcion.csv, línea " + numeroLinea;
+                if (campos.length != 4 || campos[0].isBlank() || campos[1].isBlank() || campos[2].isBlank()) {
+                    throw new IOException(error);
+                }
+                double precio;
+                try {
+                    precio = Double.parseDouble(campos[3].strip());
+                } catch (NumberFormatException e) {
+                    throw new IOException(error, e);
+                }
+                if (!Double.isFinite(precio) || precio < 0) {
+                    throw new IOException(error);
+                }
+                String nombre = campos[0].strip();
+                if (!tiposSuscripcion.existsByNombreIgnoreCase(nombre)) {
+                    TipoSuscripcion tipo = new TipoSuscripcion();
+                    tipo.setNombre(nombre);
+                    tipo.setDescripcion(campos[1].strip());
+                    tipo.setPeriocidad(campos[2].strip());
+                    tipo.setPrecio(precio);
+                    tiposSuscripcion.save(tipo);
+                }
+            }
+        }
+    }
+
     private void cargarDetallesCursos() throws IOException {
         var archivo = new ClassPathResource("seed/detalleCursos.csv");
         try (var lector = new BufferedReader(new InputStreamReader(archivo.getInputStream(), StandardCharsets.UTF_8))) {

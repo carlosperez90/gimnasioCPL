@@ -3,6 +3,7 @@ package com.example.demo.Controller;
 import java.security.Principal;
 import java.time.LocalDate;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,9 +16,11 @@ import com.example.demo.model.DetalleCurso;
 import com.example.demo.model.Usuario;
 
 import com.example.demo.model.InscritosCursos;
+import com.example.demo.model.Suscripcion;
 import com.example.demo.service.CursosService;
 import com.example.demo.service.UsuarioService;
 import com.example.demo.service.InscritosCursosService;
+import com.example.demo.service.SuscripcionService;
 import com.example.demo.service.DetalleCursosService;
 import com.example.demo.repository.UsuarioRepository;
 
@@ -43,6 +46,9 @@ public class CursosController {
     this.usuarioRepository = usuarioRepository;
     
 }  
+
+@Autowired
+private SuscripcionService suscripcionService;
 
     @GetMapping("/cursos")
     public String mostrarCursos() {
@@ -89,12 +95,15 @@ public String guardarInscripcion(
         
         Usuario usuario = usuarioService.buscarPorEmail(principal.getName());
 
+         Suscripcion suscripcion = suscripcionService.buscarSuscripcionActiva(usuario);
+
         inscrito.setNombre(usuario.getNombre());
         model.addAttribute("email", usuario.getEmail());
         inscrito.setDetalleCurso(detalle);
         inscrito.setFechaInscripcion(LocalDate.now());
 
         inscritosCursosService.guardar(inscrito);
+        inscrito.setSuscripcion(suscripcion);
 
         model.addAttribute("mensaje", "Inscripción realizada correctamente");
 

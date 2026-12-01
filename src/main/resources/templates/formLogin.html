@@ -22,7 +22,7 @@
     <div class="container">
       <h1>Ponte en forma</h1>
       <p class="lead mb-4"></p>
-      <a href="" class="btn btn-primary btn-lg">Suscríbete</a>
+      <a href="#formulario-suscripcion" class="btn btn-primary btn-lg">Suscríbete</a>
     </div>
   </header>
 
@@ -30,7 +30,7 @@
     <section class="card shadow-sm mx-auto" style="max-width: 30rem;">
       <div class="card-body p-4">
         <h1 class="h4 mb-4">Suscripción al gimnasio</h1>
-        <form th:action="@{/suscripcion}"method="post">
+        <form id="formulario-suscripcion" th:action="@{/suscripcion}" method="post">
           <div class="mb-3">
             <label for="nombre" class="form-label">Nombre</label>
             <input type="text" id="nombre" name="nombre" class="form-control" autocomplete="name" required>
@@ -47,6 +47,20 @@
             <label for="telefono" class="form-label">Teléfono</label>
             <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel" required>
           </div>
+
+
+          <div class="mb-3">
+
+               <label for="tipoSus" class="form-label">Suscripción</label>
+            <select id="tipoSus" name="tipoSus" class="form-select" required>
+            <option value="">Selecciona tu suscripción</option>
+             <option th:each="tipo : ${tiposSuscripcion}"
+                th:value="${tipo.id}"
+                 th:text="${tipo.nombre + ' - ' + tipo.precio + ' €'}">
+           </option>
+            </select>
+
+            </div>
           <button type="submit" class="btn btn-primary w-100">Suscribirme</button>
         </form>
       </div>

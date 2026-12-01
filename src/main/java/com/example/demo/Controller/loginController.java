@@ -1,7 +1,7 @@
 package com.example.demo.Controller;
 
-import java.security.Provider.Service;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,23 +9,22 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import jakarta.validation.Valid;
-
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
+import com.example.demo.service.SuscripcionService;
+import com.example.demo.service.TipoSuscripcionService;
 import com.example.demo.model.Usuario;
-import com.example.demo.service.UsuarioService;
 
 @Controller 
 public class LoginController {
 
-  
-   
+    
+    @Autowired
+    private TipoSuscripcionService tipoSuscripcionService;
 
-    @Autowired 
-    private UsuarioService usuarioService;
-
-
+    @Autowired
+    private SuscripcionService suscripcionService;
 
     @GetMapping("/login")
     public String mostrarLogin() {
@@ -33,22 +32,23 @@ public class LoginController {
     }
 
     @GetMapping("/formLogin")
-    public String mostrarFormLogin() {
+    public String mostrarFormLogin(Model model) {
+        model.addAttribute("tiposSuscripcion", tipoSuscripcionService.obtenerTiposSuscripcion());
         return "formLogin";
     }
 
-    @PostMapping ("/suscripcion")
-    private String guardarSus(@Valid @ModelAttribute Usuario usuario, Model model){
-    
-    try{
-      usuarioService.guardar(usuario);
-      model.addAttribute("mensaje", "Usuario añadido correctamente");
-      }catch(Exception e){
-        model.addAttribute("error", "Error al añadir el usuario");
-      }
-
-      return"login";
-
+    @PostMapping("/suscripcion")
+    public String guardarSus(
+            @Valid @ModelAttribute Usuario usuario,
+            @RequestParam("tipoSus") Long idTipoSus,
+            Model model) {
+        try {
+            suscripcionService.suscribir(usuario, idTipoSus);
+            model.addAttribute("mensaje", "Usuario añadido correctamente");
+        } catch (Exception e) {
+            model.addAttribute("error", "Error al guardar la suscripción");
+        }
+        return "login";
     }
     
 }

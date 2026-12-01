@@ -6,6 +6,8 @@ import jakarta.persistence.*;
 import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
@@ -17,8 +19,12 @@ public class Suscripcion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private LocalTime fechaInicio;
-    private LocalTime fechaFin;
+    private LocalDate fechaInicio;
+    private LocalDate fechaFin;
+    private double precio;
+
+    
+private boolean activo;
 
     @ManyToOne
     @JoinColumn(name = "id_tipoSus")
