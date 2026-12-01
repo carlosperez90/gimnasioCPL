@@ -80,6 +80,30 @@ public class CursosServiceTests {
                 cursosService.obtenerNivelesCursos("Yoga"));
     }
 
+    @Test
+    void inscribefDoesNotValidateTheNivel() {
+        Mockito.when(detalleCursoRepository.findById(10L)).thenReturn(Optional.empty());
+        var before = countSaves();
+
+        Assertions.assertTrue(cursosService.inscribir("Ana", "ana@test.test", "Yoga", "", 10L));
+
+        // NOTE: current behavior: a blank nivel is accepted and the inscription is still saved
+        Assertions.assertEquals(1, countSaves() - before);
+    }
+
+    @Test
+    void inscribefFailsWithNullEmail() {
+        Assertions.assertThrows(NullPointerException.class,
+                () -> cursosService.inscribir("Ana", null, "Yoga", "Avanzado", 10L));
+    }
+
+    @Test
+    void obtenecerNivelesCursosIsEmptyForUnknownCourse() {
+        Mockito.when(cursosRepository.findNivelesCursos("Missing")).thenReturn(List.of());
+
+        Assertions.assertEquals(0, cursosService.obtenerNivelesCursos("Missing").size());
+    }
+
     private int countSaves() {
         var count = 0;
         for (var invocation : Mockito.mockingDetails(inscritosCursosRepository).getInvocations()) {
