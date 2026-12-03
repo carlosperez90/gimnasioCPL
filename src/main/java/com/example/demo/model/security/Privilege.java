@@ -7,11 +7,14 @@ import jakarta.persistence.Id;
 
 import jakarta.persistence.ManyToMany;
 
-
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Collection;
 
-@Entity 
+@Entity
+@Getter 
+@Setter 
 
 
 public class Privilege {

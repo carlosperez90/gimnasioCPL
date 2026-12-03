@@ -7,6 +7,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import lombok.Getter;
+import lombok.Setter;
 
 import com.example.demo.model.Usuario;
 
@@ -14,6 +16,9 @@ import java.util.Collection;
 
 
  @Entity 
+ @Getter 
+ @Setter 
+ 
 public class Role {
     
    @Id
